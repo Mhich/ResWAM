@@ -3,8 +3,8 @@
 Training-free residual analysis on frozen World Action Models (WAMs).
 The method has two steps:
 
-1. **Internal State Identification** — intervene on candidate internal locations, aggregate restoration gain, select \(\mathcal{H}^\star\).
-2. **Residual Component Analysis (RCA)** — uncentered SVD on \(\Delta Z = Z^c - Z^a\) at the chosen site, project, remove the residual, decode \(A^{-U}\).
+1. **Internal State Identification** .
+2. **Residual Component Analysis (RCA)**.
 
 Enfold intervenes on `full_z`, so \(\mathcal{H}^\star\) is n.e. Fast-WAM and Light-WAM select a site.
 
