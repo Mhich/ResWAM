@@ -1,0 +1,59 @@
+{
+  "schema": "enfold_libero_long_v1",
+  "model": "Enfold",
+  "suite": "libero_10",
+  "checkpoint": {
+    "file": "enfold_libero.pt",
+    "stats": "libero_dataset_stats.pt",
+    "sha256_pt": "294bd0bc922ea61be5dc6edff04d326149e27108454905c394973a2c7e0e15b0",
+    "sha256_stats": "e9498d2faa8074f2cd620a032db4b86c266c9e4b23001ae7a5dff3fb6fac1afb",
+    "path": "${ENFOLD_CKPT_DIR}/enfold_libero/enfold_libero.pt"
+  },
+  "intervention": {
+    "tensor": "full_z",
+    "site": "full_z",
+    "H": "n.e.",
+    "source": "present-only visual action-condition tokens, before proprio, read by the action head",
+    "n_visual_tokens": 392,
+    "hidden_dim": 1024,
+    "support_tokens": 78
+  },
+  "U": {
+    "k": 128,
+    "ambient_dim": 79872,
+    "cross_fit": "task in fold A uses U128_B; task in fold B uses U128_A",
+    "fold_A_tasks": [0, 2, 4, 6, 8],
+    "fold_B_tasks": [1, 3, 5, 7, 9],
+    "paths": {
+      "A": "enfold/protocol/long/U128_A.npz",
+      "B": "enfold/protocol/long/U128_B.npz"
+    },
+    "sha256": {
+      "A": "d07e9a0055aa39b002cc89f186a5cea8239df53d95555228dac125fedb000ebf",
+      "B": "d85be45e8af67d20c9fd9a8ca91de98a151361c33600118d3b7bbaa4ea18601a"
+    },
+    "formula": "Z^a + P_U(Z^c - Z^a) on the frozen support of full_z"
+  },
+  "action": {
+    "dim": 7,
+    "gripper_indices": [6],
+    "horizon": 32,
+    "execute_actions": 32,
+    "env_replan": 10,
+    "num_inference_steps": 10,
+    "sigma": [0.31913281098078905, 0.4277635506119718, 0.4911851730918483, 0.0423452455556921, 0.07271195859641408, 0.09627246594515153]
+  },
+  "cameras": {
+    "views": ["agentview", "wrist"],
+    "view_hw": [224, 224],
+    "canvas_hw": [224, 448]
+  },
+  "attack": {
+    "epsilon_pixel": 0.03137254901960784,
+    "step_size_pixel": 0.00784313725490196,
+    "steps": 10,
+    "random_start": true,
+    "optimizers": ["pgd", "mifgsm", "apgd"]
+  },
+  "closed_loop_arms": ["clean", "attack", "U", "full_z"]
+}
