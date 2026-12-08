@@ -1,4 +1,4 @@
-# ResWAM
+# ResWAM: Causal Tracing and Restoring of Action Errors in Adversarial World Action Models
 
 Training-free residual analysis on frozen World Action Models (WAMs).
 The method has two steps:
