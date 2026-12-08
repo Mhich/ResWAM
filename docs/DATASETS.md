@@ -7,7 +7,7 @@ Three **shared** suites. Fast-WAM, Light-WAM, and Enfold all use these.
 - Simulator: https://github.com/Lifelong-Robot-Learning/LIBERO
 - Raw data: https://huggingface.co/datasets/yifengzhu-hf/LIBERO-datasets
 - WAM-preprocessed: https://huggingface.co/datasets/yuanty/LIBERO-fastwam
-- Light-WAM uses per-suite checkpoints; 2 cameras; 7-D action (gripper excluded from \(D_a\)).
+- Light-WAM uses per-suite checkpoints; 2 cameras; 7-D action.
 
 ## 2. LIBERO Long — libero_10
 
